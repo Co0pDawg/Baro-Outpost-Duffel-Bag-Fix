@@ -2,6 +2,8 @@
 
 [b]A fix for a vanilla bug, not a content mod.[/b] It adds no items and changes no numbers.
 
+The developers have fixed this for the first Home & Harbor hotfix ([url=https://github.com/FakeFishGames/Barotrauma/issues/18464]issue #18464[/url]). Until that ships, this mod stops the bags. Once the hotfix is out, you can remove it.
+
 [h2]The bug[/h2]
 With Home & Harbor, the dwellers of your player-owned outpost leave a new duffel bag behind at every round start. The bag holds a duplicate round or charge (an SMG round, for example). With a fuel rod, the bag is empty and a loose fuel-rod bolt lies beside it. The bags pile up round after round.
 
@@ -27,10 +29,22 @@ Any of them can reach a dweller: you can give one to a crew member and move them
 [h2]After installing[/h2]
 [list]
 [*]Your save's existing items don't have the new flag yet, so the [b]first[/b] outpost round with the mod leaves one last batch of bags. From the next round on, no new bags appear.
-[*]Empty bags: dock at your outpost and ask the outpost mechanic to "Get rid of the empty duffel bags on my sub." It also clears connected outposts.
-[*]Bags with something inside: empty them by hand, then let the mechanic remove them, or sell or drop what they hold. Pick up loose fuel-rod bolts by hand.
+[*]To clear the bags already in your outpost, use the outpost mechanic or the console commands below. Pick up loose fuel-rod bolts by hand.
 [*]Removing the mod brings back vanilla behaviour, bags included.
 [/list]
+
+[h2]Clearing existing bags[/h2]
+Empty bags: dock at your outpost and ask the outpost mechanic to "Get rid of the empty duffel bags on my sub." It also clears connected outposts.
+
+Or use the console (needs [b]Lua For Barotrauma[/b]). Back up your save first. Load in at your outpost, press F3 and paste one line at a time. Both lines only touch duffel bags in the outpost; your sub and anything a person carries are left alone. They also catch matching bags you stored in outpost lockers yourself, so move any you want to keep to your sub first.
+
+[b]1. Remove empty duffel bags:[/b]
+[code]cl_lua local doomed={} for _,it in pairs(Item.ItemList) do local s=it.Submarine if tostring(it.Prefab.Identifier)==[[duffelbag]] and s~=nil and s.Info.IsOutpost then local held=pcall(function() return it.GetRootInventoryOwner().IsHuman end) if not held and it.OwnInventory.IsEmpty() then doomed[#doomed+1]=it end end end for _,it in ipairs(doomed) do Entity.Spawner.AddItemToRemoveQueue(it) end print([[Empty duffel bags removed: x]]..#doomed)[/code]
+
+[b]2. Remove duffel bags that hold nothing but SMG rounds[/b] (the rounds go too):
+[code]cl_lua local bags,rounds=0,0 local doomed={} for _,it in pairs(Item.ItemList) do local s=it.Submarine if tostring(it.Prefab.Identifier)==[[duffelbag]] and s~=nil and s.Info.IsOutpost and not pcall(function() return it.GetRootInventoryOwner().IsHuman end) and not it.OwnInventory.IsEmpty() then local ok,inside=true,{} for c in it.OwnInventory.AllItemsMod do if tostring(c.Prefab.Identifier)==[[smground]] then inside[#inside+1]=c else ok=false end end if ok then for _,c in ipairs(inside) do doomed[#doomed+1]=c end doomed[#doomed+1]=it bags=bags+1 rounds=rounds+#inside end end end for _,x in ipairs(doomed) do Entity.Spawner.AddItemToRemoveQueue(x) end print([[Removed bags with only SMG rounds: x]]..bags..[[ (]]..rounds..[[ rounds)]])[/code]
+
+Each line prints how many it removed. Save afterwards. Bags holding anything else: empty them by hand, then remove them with the mechanic or the first line.
 
 [h2]Known limits[/h2]
 [list]
