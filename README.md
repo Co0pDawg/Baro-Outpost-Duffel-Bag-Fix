@@ -4,7 +4,7 @@ A small XML fix for a vanilla bug in Barotrauma 1.15.34.1 with the Home & Harbor
 
 This mod contains no code and changes no numbers. It overrides the 13 items that have this container setup, each copied from the current game, and adds one attribute, `SpawnWithIdOnce="true"`, to the container that holds the item's ammunition.
 
-Status: checked against the game source and generated from the current game files, but not yet tested in game.
+Status: tested in single player on a Home & Harbor player outpost: after clearing the old bags, no new bags appeared on reload. Multiplayer is not tested.
 
 ## The bug
 
