@@ -1,0 +1,41 @@
+[h1]Outpost Duffel Bag Fix[/h1]
+
+[b]A fix for a vanilla bug, not a content mod.[/b] It adds no items and changes no numbers.
+
+[h2]The bug[/h2]
+With Home & Harbor, the dwellers of your player-owned outpost leave a new duffel bag behind at every round start. The bag holds a duplicate round or charge (an SMG round, for example). With a fuel rod, the bag is empty and a loose fuel-rod bolt lies beside it. The bags pile up round after round.
+
+The cause: when the game restores a dweller's saved inventory, these items spawn their ammunition again before the saved ammunition is put back. The saved round no longer fits, so the game makes a duffel bag for it.
+
+[h2]The fix[/h2]
+This mod overrides the 13 items with this setup, each copied from the current game, and adds only [i]SpawnWithIdOnce="true"[/i] to the container that holds the ammunition. The game then remembers that the ammunition was already spawned, so a restored item keeps its saved round. Newly bought, crafted or looted items still come with their round.
+[list]
+[*]SMG, assault rifle and HMG magazines (the depleted-fuel SMG magazine inherits the fix)
+[*]Fuel rods: uranium, thorium, fulgurium and volatile fulgurium
+[*]Alien power cell, clown exosuit, railgun canister shell
+[*]Home & Harbor (only when the DLC is enabled): gloop container, kinetic carbine ammunition, chaos bazooka cell
+[/list]
+Any of them can reach a dweller: you can give one to a crew member and move them to your outpost.
+
+[h2]Requirements and load order[/h2]
+[list]
+[*]Barotrauma 1.15.34.1. Home & Harbor is optional, but the bug only happens with it.
+[*]Load order doesn't matter against vanilla or the DLC. If another mod overrides one of these items, the mod higher in the list wins for that item.
+[*]Multiplayer: the server and every player need the mod. Multiplayer takes a different code path that should not make these bags (read from the source, not tested).
+[/list]
+
+[h2]After installing[/h2]
+[list]
+[*]Your save's existing items don't have the new flag yet, so the [b]first[/b] outpost round with the mod leaves one last batch of bags. From the next round on, no new bags appear.
+[*]Empty bags: dock at your outpost and ask the outpost mechanic to "Get rid of the empty duffel bags on my sub." It also clears connected outposts.
+[*]Bags with something inside: empty them by hand, then let the mechanic remove them, or sell or drop what they hold. Pick up loose fuel-rod bolts by hand.
+[*]Removing the mod brings back vanilla behaviour, bags included.
+[/list]
+
+[h2]Known limits[/h2]
+[list]
+[*]Items from other mods with the same setup aren't covered.
+[*]Not yet tested in game.
+[/list]
+
+Maintained for my own play, balanced to stay close to vanilla. Report bugs in the comments with your game version and mod list.

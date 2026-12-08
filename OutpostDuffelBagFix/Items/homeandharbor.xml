@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Items>
+  <Override>
+    <Item name="" identifier="gloopcontainer" category="Weapon" subcategory="descendants" maxstacksize="8" health="90" Tags="smallitem,glooplobberammo,rechargeablegloop" scale="0.5" impactsoundtag="impact_metal_light" OnDamagedThreshold="5" DamagedByProjectiles="true">
+      <PreferredContainer primary="gloopweapon" amount="1" spawnprobability="1.0" />
+      <PreferredContainer primary="descendantsecurecontainer" minamount="1" maxamount="2" spawnprobability="0.5" />
+      <PreferredContainer primary="descendantlocker" amount="1" spawnprobability="0.1" />
+      <Price baseprice="180" sold="false" requiredfaction="descendants">
+        <Price storeidentifier="merchantarmorydescendants" sold="true" multiplier="0.9" minavailable="6" />
+        <Price storeidentifier="merchantplayeroutpost" requiredfaction="descendants" sold="true" minavailable="6" />
+      </Price>
+      <Deconstruct time="10">
+        <Item identifier="lithium" mincondition="0.99" />
+      </Deconstruct>
+      <Fabricate suitablefabricators="descendantfabricator" requiredtime="10" requiresrecipe="true">
+        <RequiredSkill identifier="weapons" level="30" />
+        <RequiredItem identifier="lithium" />
+        <RequiredItem identifier="aluminium" />
+      </Fabricate>
+      <Sprite texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Weapons/HandheldWeapons.png" sourcerect="115,68,44,57" depth="0.8" origin="0.5,0.5" />
+      <Body radius="15" height="27" density="30" />
+      <Holdable slots="RightHand,LeftHand,Any" msg="ItemMsgPickUpSelect">
+    </Holdable>
+      <ItemContainer hideitems="true" capacity="3" drawinventory="false" canbeselected="false" ShowConditionInContainedStateIndicator="true" SpawnWithId="gloopprojectile,gloopprojectile,gloopprojectile" removecontaineditemsondeconstruct="true" containedstateindicatorstyle="battery" SpawnWithIdOnce="true">
+        <Containable items="gloopprojectile" />
+      </ItemContainer>
+      <ItemComponent>
+        <StatusEffect type="Always" target="This" Condition="2.0" checkconditionalalways="true" comparison="And" Interval="1" disabledeltatime="true">
+          <Conditional hastag="eq gloopcontainerrecharger" targetcontainer="true" />
+          <Conditional Voltage="gt 0.01" targetcontainer="true" targetitemcomponent="Powered" />
+          <Conditional condition="gt 0" targetcontainer="true" />
+        </StatusEffect>
+        <StatusEffect type="Always" target="This" checkconditionalalways="true" comparison="And" Delay="0.1" Interval="0.5" condition="-10" disabledeltatime="true">
+          <Conditional IsFull="false" targetitemcomponent="ItemContainer" />
+          <SpawnItem identifiers="gloopprojectile" spawnposition="ThisInventory" />
+        </StatusEffect>
+        <StatusEffect type="OnDamaged" target="This">
+          <sound file="Content/Items/Weapons/ExplosionMedium1.ogg" range="3000" />
+          <sound file="Content/Items/Weapons/ExplosionMedium2.ogg" range="3000" />
+          <sound file="Content/Items/Weapons/ExplosionMedium3.ogg" range="3000" />
+          <Explosion range="500.0" ballastfloradamage="50" structuredamage="10" levelwalldamage="50" itemdamage="10" force="8" severlimbsprobability="0.2" flames="false" sparks="false" camerashakerange="1000" camerashake="5">
+            <Affliction identifier="explosiondamage" strength="35" dividebylimbcount="true" />
+            <Affliction identifier="burn" strength="15" dividebylimbcount="true" />
+            <Affliction identifier="stun" strength="1.0" />
+          </Explosion>
+          <particleemitter particle="shockwavesmall" particleamount="3" scalemin="1" scalemax="2" />
+          <ParticleEmitter particle="gloopdrop" anglemax="360" velocitymin="150" velocitymax="1000" particleamount="150" />
+          <ParticleEmitter particle="gloopsparks" anglemax="360" distancemax="100" particleamount="15" scalemax="3" />
+          <ParticleEmitter particle="gloopyorb" anglemin="0" anglemax="360" velocitymin="0" velocitymax="1000" particleamount="50" scalemin="3" scalemax="5" LifeTimeMultiplier="3" />
+          <ParticleEmitter particle="shrapnel" anglemin="0" anglemax="360" particleamount="25" velocitymin="100" velocitymax="2000" scalemin="1.0" scalemax="1.0" />
+          <Remove />
+        </StatusEffect>
+      </ItemComponent>
+    </Item>
+    <Item name="" identifier="kineticcarbineammocontainer" category="Weapon" subcategory="descendants" maxstacksize="32" maxstacksizecharacterinventory="8" interactthroughwalls="true" cargocontaineridentifier="metalcrate" tags="smallitem,kineticcarbineammo,handheldammo" impactsoundtag="impact_metal_light" scale="0.5">
+      <PreferredContainer primary="kineticcarbine" amount="1" spawnprobability="1.0" />
+      <PreferredContainer primary="descendantsecurecontainer" minamount="3" maxamount="6" spawnprobability="0.2" />
+      <Price baseprice="80" minleveldifficulty="30" sold="false" requiredfaction="descendants">
+        <Price storeidentifier="merchantarmorydescendants" sold="true" multiplier="0.9" minavailable="16">
+          <Reputation faction="descendants" min="30" />
+        </Price>
+        <Price storeidentifier="merchantplayeroutpost" requiredfaction="descendants" sold="true" />
+      </Price>
+      <Deconstruct time="5" />
+      <Fabricate suitablefabricators="descendantfabricator" requiredtime="5" requiresrecipe="true">
+        <RequiredSkill identifier="weapons" level="60" />
+        <RequiredItem identifier="titanium" amount="1" />
+      </Fabricate>
+      <InventoryIcon texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Weapons/HandheldWeapons.png" sourcerect="260,79,58,58" origin="0.5,0.5" />
+      <Sprite texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Weapons/HandheldWeapons.png" sourcerect="124,149,16,34" depth="0.55" />
+      <Body width="15" height="32" density="30" />
+      <Pickable slots="Any" msg="ItemMsgPickUpSelect" />
+      <ItemContainer hideitems="true" capacity="1" drawinventory="false" canbeselected="false" ShowContainedStateIndicator="false" SpawnWithId="kineticcarbineprojectile" SpawnWithIdOnce="true">
+        <Containable items="kineticcarbineprojectile" />
+        <StatusEffect type="OnUse" target="This" condition="0" setvalue="true">
+          <Remove />
+        </StatusEffect>
+      </ItemContainer>
+    </Item>
+    <Item name="" identifier="chaosbazookacell" category="Weapon" subcategory="descendants" maxstacksize="8" Tags="smallitem,chaosbazookaammo" scale="0.5" impactsoundtag="impact_metal_light" ImpactTolerance="6">
+      <PreferredContainer primary="chaosbazooka" amount="1" spawnprobability="1.0" />
+      <PreferredContainer primary="descendantsecurecontainer" amount="1" spawnprobability="0.2" />
+      <Price baseprice="260" minleveldifficulty="30" sold="false" requiredfaction="descendants">
+        <Price storeidentifier="merchantarmorydescendants" sold="true" multiplier="0.9" minavailable="4">
+          <Reputation faction="descendants" min="50" />
+        </Price>
+        <Price storeidentifier="merchantplayeroutpost" requiredfaction="descendants" sold="true" />
+      </Price>
+      <Deconstruct time="10">
+        <Item identifier="fulgurium" mincondition="0.99" />
+      </Deconstruct>
+      <Fabricate suitablefabricators="descendantfabricator" requiredtime="10" requiresrecipe="true">
+        <RequiredSkill identifier="weapons" level="30" />
+        <RequiredItem identifier="fulgurium" />
+        <RequiredItem identifier="aluminium" />
+      </Fabricate>
+      <Sprite texture="%ModDir:Home &amp; Harbor Expansion%/Content/Items/Weapons/HandheldWeapons.png" sourcerect="240,0,16,32" depth="0.7" origin="0.5,0.5" />
+      <LightComponent AllowInGameEditing="false" lightcolor="112,146,190,30" canbeselected="false" range="100.0" IsOn="true" castshadows="false" />
+      <Body radius="8" height="16" density="30" />
+      <Holdable slots="RightHand,LeftHand,Any" msg="ItemMsgPickUpSelect">
+    </Holdable>
+      <ItemContainer hideitems="true" capacity="1" drawinventory="false" canbeselected="false" ShowConditionInContainedStateIndicator="true" SpawnWithId="chaosprojectile" removecontaineditemsondeconstruct="true" containedstateindicatorstyle="bullet" SpawnWithIdOnce="true">
+        <Containable items="chaosprojectile" />
+        <StatusEffect type="OnUse" target="This" condition="-10" disabledeltatime="true">
+          <SpawnItem identifiers="chaosprojectile" spawnposition="ThisInventory" />
+        </StatusEffect>
+      </ItemContainer>
+    </Item>
+  </Override>
+</Items>
