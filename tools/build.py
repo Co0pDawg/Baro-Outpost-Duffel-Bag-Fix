@@ -225,10 +225,15 @@ def fixed_copy(ident: str, source_el: ET.Element, from_dlc: bool) -> ET.Element:
 
 
 def write_xml(root: ET.Element, path: Path) -> None:
-    """Write an indented UTF-8 XML file with a declaration."""
+    """Write an indented UTF-8 XML file with a declaration and LF line endings.
+
+    LF on every platform, as .gitattributes stores it: a text-mode write would give CRLF on Windows,
+    and verify.py's byte-for-byte rebuild check would then fail on a fresh checkout.
+    """
     ET.indent(root, space="  ")
     path.parent.mkdir(parents=True, exist_ok=True)
-    ET.ElementTree(root).write(path, encoding="utf-8", xml_declaration=True)
+    with path.open("w", encoding="utf-8", newline="\n") as handle:
+        ET.ElementTree(root).write(handle, encoding="unicode", xml_declaration=True)
 
 
 def game_version(game_dir: Path) -> str:
