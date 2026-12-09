@@ -4,6 +4,8 @@ A small XML fix for a vanilla bug in Barotrauma 1.15.34.1 with the Home & Harbor
 
 This mod contains no code and changes no numbers. It overrides the 13 items that have this container setup, each copied from the current game, and adds one attribute, `SpawnWithIdOnce="true"`, to the container that holds the item's ammunition.
 
+The developers have fixed this for the first Home & Harbor hotfix ([FakeFishGames/Barotrauma#18464](https://github.com/FakeFishGames/Barotrauma/issues/18464)); once it ships, this mod is no longer needed.
+
 Status: tested in single player on a Home & Harbor player outpost: after clearing the old bags, no new bags appeared on reload. Multiplayer is not tested.
 
 ## The bug
@@ -63,6 +65,7 @@ Home & Harbor is an optional dependency. The three Home & Harbor item overrides 
 
 - **Empty bags:** dock at your outpost, talk to the outpost mechanic and pick "Get rid of the empty duffel bags on my sub." It also clears subs and outposts connected to yours, and it removes only empty bags.
 - **Bags with something inside:** empty them by hand, then let the mechanic remove them, or sell or drop what they hold. Pick up loose fuel-rod bolts by hand.
+- **Console (Lua For Barotrauma):** `docs/workshop/description.bbcode` has two `cl_lua` lines, tested in single player: one removes empty duffel bags in the outpost, the other removes bags holding nothing but SMG rounds. They skip your sub and anything a person carries, but also catch matching bags you stored in outpost lockers. Back up your save first.
 
 Clear the bags after the first round with the mod (see "One last batch of bags" above).
 
@@ -76,6 +79,8 @@ python -I -B tests/verify.py
 ```
 
 Both find the game in `BAROTRAUMA_DIR` or a default Steam folder, or take the install folder as the first argument. `verify.py` fails on any change besides the planned one, on game drift (the copies no longer match the installed game), and when the game gains or loses an item with this container setup.
+
+`tools/workshop_preview.py` draws `docs/workshop/preview.png` from the game's own duffel bag and SMG round sprites and its Bebas Neue font. It needs Pillow.
 
 ## License
 
