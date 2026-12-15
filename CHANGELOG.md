@@ -1,5 +1,9 @@
 # Changelog
 
+## Retired (2026-12-10)
+
+Barotrauma 1.15.38.1 fixed the bug in the base game, so this mod is no longer needed. The package itself is unchanged from 1.0.0.
+
 ## 1.0.0 (2026-12-08)
 
 First release, for Barotrauma 1.15.34.1 with Home & Harbor.

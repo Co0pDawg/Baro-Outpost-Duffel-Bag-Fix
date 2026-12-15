@@ -1,10 +1,12 @@
 # Outpost Duffel Bag Fix
 
+> **Retired.** Barotrauma 1.15.38.1 fixes this bug in the base game, so you no longer need this mod and can unsubscribe. Its 13 items are copies from 1.15.34.1 and are no longer updated. On 1.15.38.1 the copy of the chaos bazooka cell already lacks the inventory icon the game added. The rest of this page describes 1.15.34.1.
+
 A small XML fix for a vanilla bug in Barotrauma 1.15.34.1 with the Home & Harbor DLC. At every round start in your player-owned outpost, dwellers carrying certain items leave a new duffel bag behind. The bag holds a duplicate round or charge (an SMG round, for example). With a fuel rod, the bag is empty and the duplicate bolt lies beside it. The bags pile up round after round.
 
 This mod contains no code and changes no numbers. It overrides the 13 items that have this container setup, each copied from the current game, and adds one attribute, `SpawnWithIdOnce="true"`, to the container that holds the item's ammunition.
 
-The developers have fixed this for the first Home & Harbor hotfix ([FakeFishGames/Barotrauma#18464](https://github.com/FakeFishGames/Barotrauma/issues/18464)); once it ships, this mod is no longer needed.
+The developers fixed this in hotfix 1.15.38.1 ([FakeFishGames/Barotrauma#18464](https://github.com/FakeFishGames/Barotrauma/issues/18464)). The game now puts an item's saved contents back first and only then fills what is still empty.
 
 Status: tested in single player on a Home & Harbor player outpost: after clearing the old bags, no new bags appeared on reload. Multiplayer is not tested.
 
@@ -52,7 +54,7 @@ Not covered: items from other mods with the same container setup. They can still
 
 - **One last batch of bags.** Items already in your save don't carry the new flag yet. On the first outpost round with the mod, each affected dweller leaves one more bag. The flag is saved after that round, so clear the bags once more and they stop.
 - **No refill on load.** These items no longer refill their contents when loaded. Vanilla never relies on that. The magazines, fuel rods, power and bazooka cells and the clown exosuit each make their next round when fired. Kinetic carbine ammunition is used up by its one shot, a fired railgun canister shell drops to condition 0, and gloop recharges itself. Combining magazines only moves condition between them, and an item at condition 0 is never refilled in vanilla either.
-- **Removing the mod** brings back vanilla behaviour, bags included. The saved flag is ignored without `SpawnWithIdOnce`.
+- **Removing the mod** brings back vanilla behaviour. On 1.15.34.1 that includes the bags; 1.15.38.1 has the game's own fix. The saved flag is ignored without `SpawnWithIdOnce`.
 - **Multiplayer:** the server and every player need the mod, like any content package.
 
 ## Load order
