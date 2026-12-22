@@ -1,6 +1,6 @@
 # Outpost Duffel Bag Fix
 
-> **Retired.** Barotrauma 1.15.38.1 fixes this bug in the base game, so you no longer need this mod and can unsubscribe. Its 13 items are copies from 1.15.34.1 and are no longer updated. On 1.15.38.1 the copy of the chaos bazooka cell already lacks the inventory icon the game added. The rest of this page describes 1.15.34.1.
+> **Retired.** Barotrauma 1.15.38.1 fixes this bug in the base game, so you no longer need this mod and can unsubscribe. Its 13 items are copies of the game's own, last regenerated for 1.15.41.0 with Home & Harbor 1.29.6.0; a later game update can leave them stale again. The rest of this page describes 1.15.34.1.
 
 A small XML fix for a vanilla bug in Barotrauma 1.15.34.1 with the Home & Harbor DLC. At every round start in your player-owned outpost, dwellers carrying certain items leave a new duffel bag behind. The bag holds a duplicate round or charge (an SMG round, for example). With a fuel rod, the bag is empty and the duplicate bolt lies beside it. The bags pile up round after round.
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## Regenerated for 1.15.41.0 (2026-12-22)
+
+Rebuilt with `tools/build.py` against Barotrauma 1.15.41.0 and Home & Harbor 1.29.6.0; `tests/verify.py` passes. `gameversion` is now 1.15.41.0, and `modversion` is still 1.0.0.
+
+- The chaos bazooka cell copy now has the inventory icon the game added in 1.15.38.1 (Home & Harbor 1.29.3.1). The other 12 items are unchanged.
+
 ## Retired (2026-12-10)
 
 Barotrauma 1.15.38.1 fixed the bug in the base game, so this mod is no longer needed. The package itself is unchanged from 1.0.0.
